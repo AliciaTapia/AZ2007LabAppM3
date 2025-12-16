@@ -14,11 +14,19 @@ services.AddSingleton<IConfiguration>(configuration);
 
 services.AddScoped<IPatronRepository, JsonPatronRepository>();
 services.AddScoped<ILoanRepository, JsonLoanRepository>();
+services.AddScoped<IBookRepository, JsonBookRepository>();
 services.AddScoped<ILoanService, LoanService>();
 services.AddScoped<IPatronService, PatronService>();
 
 services.AddSingleton<JsonData>();
-services.AddSingleton<ConsoleApp>();
+services.AddSingleton<ConsoleApp>(provider => new ConsoleApp(
+    provider.GetRequiredService<ILoanService>(),
+    provider.GetRequiredService<IPatronService>(),
+    provider.GetRequiredService<IPatronRepository>(),
+    provider.GetRequiredService<ILoanRepository>(),
+    provider.GetRequiredService<IBookRepository>(),
+    provider.GetRequiredService<JsonData>()
+));
 
 var servicesProvider = services.BuildServiceProvider();
 
